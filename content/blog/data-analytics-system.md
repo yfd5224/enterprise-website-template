@@ -8,9 +8,9 @@ category: "insight"
 tags: []
 draft: false
 author:
-  name: "EdgeOne Pages"
-  role: "admin"
-  imageUrl: "/blog/authors/data-analytics-system/favicon.ico"
+  name: "Alex Lin"
+  role: "Content Editor"
+  imageUrl: "/blog/authors/ai-transformation/1.webp"
 readingTime: "12 min"
 imageUrl: "/blog/data-analytics-system/data-analytics.png"
 ---
