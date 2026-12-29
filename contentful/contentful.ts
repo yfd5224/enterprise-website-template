@@ -1,10 +1,6 @@
 import type { EntryFieldTypes } from 'contentful'
 import process from 'node:process'
 import * as contentful from 'contentful'
-import { loadEnv } from './env'
-
-loadEnv()
-
 const isDev = process.env.DEV === 'true'
 
 // console.log('import.meta.env.CONTENTFUL_SPACE_ID', import.meta.env.CONTENTFUL_SPACE_ID)

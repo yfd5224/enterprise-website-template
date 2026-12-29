@@ -41,8 +41,8 @@ supporting static site generation (SSG).
 1. **Clone the project**
 
    ```bash
-   git clone [project address]
-   cd [project directory]
+   git clone https://github.com/yfd5224/enterprise-website-template.git
+   cd enterprise-website-template
    ```
 
 2. **Install dependencies**
@@ -67,6 +67,12 @@ supporting static site generation (SSG).
    npm run build
    # or
    yarn build
+   ```
+
+5. **Preview the production build**
+
+   ```bash
+   npm start
    ```
 
 ## Integrating with CMS (Optional)

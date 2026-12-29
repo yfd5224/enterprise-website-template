@@ -1,7 +1,5 @@
 import { NextPage, GetStaticProps } from 'next';
 import Head from 'next/head';
-import Image from 'next/image';
-import Link from 'next/link';
 import Navbar from '../../components/Navbar';
 import { ExecutiveCard } from '../../components/cards/ExecutiveCard';
 import { TeamMemberCard } from '../../components/cards/TeamMemberCard';
@@ -318,7 +316,7 @@ const BlocksPage: NextPage<BlocksPageProps> = ({ samplePost }) => {
                       <ul className="list-check">
                         <li>Available feature one</li>
                         <li>Available feature two</li>
-                        <li>Another great feature that's included</li>
+                        <li>Another great feature that&apos;s included</li>
                       </ul>
                     </div>
 

@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "npm run prebuild && next dev",
-    "build": "npm run prebuild && next build",
-    "start": "npm run prebuild && next start",
-    "lint": "next lint",
-    "prebuild": "tsx contentful/fetch-content.ts"
+    "predev": "tsx contentful/fetch-content.ts",
+    "dev": "next dev",
+    "prebuild": "tsx contentful/fetch-content.ts",
+    "build": "next build",
+    "start": "serve out",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@contentful/rich-text-types": "^17.0.0",
@@ -25,11 +26,15 @@
     "tsx": "^4.20.2"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
     "@types/node": "^20.11.0",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
     "autoprefixer": "^10.4.17",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
     "postcss": "^8.4.35",
+    "serve": "^14.2.8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.3.3"
   }

@@ -1,7 +1,4 @@
 import { NextPage } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
-import { MapPinIcon, BriefcaseIcon, UserIcon } from '@heroicons/react/24/outline';
 import MainLayout from '../../components/layouts/MainLayout';
 import { simpleBenefits, jobPosts } from '../../config/careers';
 import JobItem from '@/components/careers/JobItem';
@@ -20,7 +17,7 @@ const CareersPage: NextPage = () => {
               Join Our Team
             </h1>
             <p className="mt-6 text-lg leading-8 text-gray-600">
-              We're looking for passionate individuals to help us build the future of digital transformation.
+              We&apos;re looking for passionate individuals to help us build the future of digital transformation.
             </p>
           </div>
         </div>

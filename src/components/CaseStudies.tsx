@@ -1,4 +1,5 @@
 import { simpleCaseStudies } from '../config/case-studies';
+import Image from 'next/image';
 import Link from 'next/link';
 
 const CaseStudies = () => {
@@ -17,9 +18,11 @@ const CaseStudies = () => {
           {simpleCaseStudies.map((study) => (
             <article key={study.title} className="flex flex-col items-start">
               <div className="relative w-full">
-                <img
+                <Image
                   src={study.imageUrl}
                   alt={study.title}
+                  width={1200}
+                  height={800}
                   className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
                 />
                 <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />

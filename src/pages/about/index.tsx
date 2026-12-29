@@ -164,7 +164,7 @@ const AboutPage: NextPage = () => {
               </div>
               <div className="mx-auto mt-16 max-w-2xl lg:mx-0 lg:max-w-none">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-                  {milestones.map((milestone, index) => (
+                  {milestones.map((milestone) => (
                     <div
                       key={milestone.year}
                       className="relative flex flex-col gap-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200"

@@ -1,11 +1,12 @@
 import Link from "next/link";
+import type { JobPost } from "@/config/careers";
 import {
   MapPinIcon,
   BriefcaseIcon,
   UserIcon,
 } from "@heroicons/react/24/outline";
 
-export default function JobItem({ position }: { position: any }) {
+export default function JobItem({ position }: { position: JobPost }) {
   return (
     <Link
       key={position.id}

@@ -1,5 +1,5 @@
-import type { Document as RichTextDocument, Block } from '@contentful/rich-text-types';
-import type { Asset, Entry, EntryFields, EntrySkeletonType } from 'contentful';
+import type { Document as RichTextDocument, Block, Inline, Text } from '@contentful/rich-text-types';
+import type { Asset, AssetFields, Entry, EntryFields, EntrySkeletonType } from 'contentful';
 import fs from 'node:fs/promises';
 import fsSync from 'node:fs';
 import path from 'node:path';
@@ -89,11 +89,28 @@ async function downloadImage(url: string, slug: string): Promise<string> {
 }
 
 // Convert Rich Text to Markdown
+type RichTextNode = RichTextDocument | Block | Inline | Text;
+
+interface EmbeddedAssetData {
+  target?: {
+    fields?: {
+      title?: string;
+      description?: string;
+      file?: {
+        url?: string;
+      };
+    };
+  };
+}
+
 function richTextToMarkdown(document: RichTextDocument, slug: string): Promise<string> {
-  const nodeToMarkdown = async (node: any): Promise<string> => {
+  const nodeToMarkdown = async (node: RichTextNode): Promise<string> => {
     if (!node) return '';
 
-    const { nodeType, content, value, data } = node;
+    const nodeType = node.nodeType as RichTextNode['nodeType'] | 'code-block';
+    const content = 'content' in node ? node.content : undefined;
+    const value = 'value' in node ? node.value : '';
+    const data = 'data' in node ? node.data : undefined;
 
     switch (nodeType) {
       case BLOCKS.PARAGRAPH:
@@ -122,15 +139,17 @@ function richTextToMarkdown(document: RichTextDocument, slug: string): Promise<s
         return '---\n\n';
       case 'code-block':
         return `\`\`\`\n${(await Promise.all(content?.map(nodeToMarkdown) || [])).join('') || ''}\n\`\`\`\n\n`;
-      case BLOCKS.EMBEDDED_ASSET:
-        const { title, description, file } = data?.target?.fields || {};
+      case BLOCKS.EMBEDDED_ASSET: {
+        const { title, description, file } =
+          (data as EmbeddedAssetData | undefined)?.target?.fields || {};
         const alt = description || title || '';
         // 下载图片并获取本地路径
         const localPath = await downloadImage(file?.url || '', slug);
         return `![${alt}](${localPath})\n\n`;
+      }
       case 'text':
-        if (node.marks) {
-          return node.marks.reduce((text: string, mark: any) => {
+        if ('marks' in node) {
+          return node.marks.reduce((text, mark) => {
             switch (mark.type) {
               case MARKS.BOLD:
                 return `**${text}**`;
@@ -200,9 +219,10 @@ async function fetchAndSaveContent() {
 
       // 下载作者头像和文章封面图片
       const authorImage = author?.fields?.image;
-      const authorImageUrl = (authorImage?.fields as any)?.file?.url || "";
-      const coverImage = imageUrl?.fields?.file;
-      const coverImageUrl = coverImage?.url || "";
+      const authorImageFields = authorImage?.fields as AssetFields | undefined;
+      const authorImageUrl = authorImageFields?.file?.url || "";
+      const coverImageFields = imageUrl?.fields as AssetFields | undefined;
+      const coverImageUrl = coverImageFields?.file?.url || "";
       
       const localAuthorImage = await downloadImage(authorImageUrl, `authors/${slug}`);
       const localCoverImage = await downloadImage(coverImageUrl as string, slug);

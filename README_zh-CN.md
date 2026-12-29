@@ -39,8 +39,8 @@
 1. **克隆项目**
 
    ```bash
-   git clone [项目地址]
-   cd [项目目录]
+   git clone https://github.com/yfd5224/enterprise-website-template.git
+   cd enterprise-website-template
    ```
 
 2. **安装依赖**
@@ -65,6 +65,12 @@
    npm run build
    # 或
    yarn build
+   ```
+
+5. **预览生产构建**
+
+   ```bash
+   npm start
    ```
 
 ## 结合 CMS（可选）

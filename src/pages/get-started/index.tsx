@@ -1,5 +1,4 @@
 import { NextPage } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import MainLayout from '../../components/layouts/MainLayout';
 import { steps, quickStartGuides, features } from '../../config/get-started';
