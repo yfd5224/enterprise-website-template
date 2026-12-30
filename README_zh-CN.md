@@ -1,177 +1,241 @@
+<div align="center">
+
+<img src="./public/readme-avatar.png" alt="企业官网模板" width="128" height="128" />
+
 # 企业官网模板
 
-[English](README.md) | **简体中文**
+**基于 Next.js 与 Tailwind CSS 的现代化企业官网模板，支持静态导出。**
 
-基于 Next.js 和 Tailwind CSS 构建的现代化企业官网模板，支持静态页面生成（SSG）。
+<p align="center">
+  <a href="./README.md">English</a> | <strong>简体中文</strong>
+</p>
 
-## 技术栈
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-15.5.29-black?logo=nextdotjs" alt="Next.js 15">
+  <img src="https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=white" alt="React 18">
+  <img src="https://img.shields.io/badge/TypeScript-5.3-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5">
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 3.4">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License"></a>
+</p>
 
-- **前端框架**: Next.js 15（Pages Router，静态导出）
-- **样式方案**: Tailwind CSS 3.4
-- **UI 组件**: 基于 Tailwind CSS、Heroicons 与 React Icons 的自定义组件
-- **类型系统**: TypeScript
-- **代码规范**: ESLint
+<p align="center">
+  <a href="#about">项目说明</a> •
+  <a href="#features">功能特性</a> •
+  <a href="#preview">页面预览</a> •
+  <a href="#quick-start">快速开始</a> •
+  <a href="#structure">项目结构</a> •
+  <a href="#configuration">配置说明</a> •
+  <a href="#deployment">部署</a>
+</p>
 
-## 功能特点
+</div>
 
-- 📱 响应式设计，完美适配各种设备
-- 🎨 现代化 UI 设计，使用 Tailwind CSS 构建
-- 🚀 静态页面生成（SSG），优秀的性能表现
-- 🔍 SEO 友好
-- 💻 TypeScript 支持，提供完整的类型定义
+---
 
-## 页面列表
+<a id="about"></a>
 
-- 🏠 首页 (`/`)
-- 📄 关于我们 (`/about`)
-- 🛠️ 服务介绍 (`/services`)
-- 📊 案例研究 (`/case-studies`)
-- 📝 博客 (`/blog`)
-- 👥 团队介绍 (`/team`)
-- 💼 职位列表 (`/careers`)
-- 💰 定价方案 (`/pricing`)
-- 📞 联系我们 (`/contact`)
-- 🚀 快速开始 (`/get-started`)
-- 🧩 UI 区块示例 (`/blocks`)
+## 📝 项目说明
 
-## 快速开始
+企业官网模板是一个面向企业官网场景的 Next.js 起步模板。项目使用 Pages Router 和静态导出，配合 Tailwind CSS 与配置驱动的内容模型，既可以快速替换成自己的品牌内容，也可以直接作为静态网站部署。
 
-1. **克隆项目**
+模板覆盖了企业官网常见页面：公司介绍、服务、案例研究、博客、团队、招聘、定价、联系我们和可复用的 UI 区块。博客内容既支持本地 Markdown，也支持从 Contentful 同步。
 
-   ```bash
-   git clone https://github.com/yfd5224/enterprise-website-template.git
-   cd enterprise-website-template
-   ```
+> [!NOTE]
+> 项目最终生成 `out/` 静态目录，可部署到 GitHub Pages、Vercel、Netlify、Cloudflare Pages、EdgeOne Pages 或任意静态文件服务器。
 
-2. **安装依赖**
+---
 
-   ```bash
-   npm install
-   # 或
-   yarn install
-   ```
+<a id="features"></a>
 
-3. **启动开发服务器**
+## ✨ 功能特性
 
-   ```bash
-   npm run dev
-   # 或
-   yarn dev
-   ```
+| 模块 | 能力 |
+| --- | --- |
+| 框架 | Next.js 15 Pages Router，`output: "export"` 静态生成 |
+| 样式 | Tailwind CSS 3.4、统一主题配置和响应式布局 |
+| 组件 | 自定义卡片、导航、Hero、定价、招聘、团队和表单组件 |
+| 页面 | 公司、服务、案例、博客、团队、招聘、定价、联系和 UI 区块 |
+| 内容 | Markdown 博客与 frontmatter，可选 Contentful 同步 |
+| 导航 | 集中式站点配置、导航和页脚 |
+| SEO | 页面标题、描述和静态页面元信息 |
+| UI 区块 | 可复用区块示例，方便组合新的企业官网内容 |
+| 类型 | 页面、组件和配置均使用 TypeScript |
+| 质量检查 | ESLint 和生产构建检查 |
 
-4. **构建生产版本**
+---
 
-   ```bash
-   npm run build
-   # 或
-   yarn build
-   ```
+<a id="preview"></a>
 
-5. **预览生产构建**
+## 🖼️ 页面预览
 
-   ```bash
-   npm start
-   ```
+仓库内置了演示图片，正式使用时可以直接替换为自己的品牌素材。
 
-## 结合 CMS（可选）
+| 案例展示 | UI 区块 |
+| --- | --- |
+| [![案例展示画面](./public/case-study-2.png)](./public/case-study-2.png) | [![UI 区块示意图](./public/case-study-3.png)](./public/case-study-3.png) |
 
-项目提供了结合 Contentful CMS 的脚本，可以将 Contentful 上的博客数据拉取到 Markdown。
+---
 
-本项目提供了数据结构，可以直接[导入](https://www.contentful.com/developers/docs/tutorials/cli/import-and-export/)到 Contentful：
+## 🧱 技术栈
 
-`contentful space import --content-file contentful/data/contentful-export-data.json --space-id ${your-space-id}`
+| 层级 | 技术 |
+| --- | --- |
+| 框架 | Next.js 15.5.29 |
+| UI 运行时 | React 18.2 |
+| 语言 | TypeScript 5.3 |
+| 样式 | Tailwind CSS 3.4 |
+| UI 基础组件 | Headless UI、Heroicons、React Icons |
+| 内容 | Markdown + gray-matter + remark；可选 Contentful |
+| 静态服务 | `serve out` |
+| 代码规范 | ESLint 9 + `eslint-config-next` |
 
-在本地配置环境变量：
+---
+
+<a id="quick-start"></a>
+
+## 🚀 快速开始
+
+### 环境要求
+
+- Node.js 18.18+（建议使用当前 LTS）
+- npm
+
+### 安装与启动
+
+```bash
+git clone https://github.com/yfd5224/enterprise-website-template.git
+cd enterprise-website-template
+npm ci
+npm run dev
+```
+
+打开 `http://localhost:3000`。
+
+### 构建与预览
+
+```bash
+npm run build
+npm start
+```
+
+`npm run build` 会生成 `out/` 静态目录。
+
+### 代码检查
+
+```bash
+npm run lint
+```
+
+---
+
+<a id="structure"></a>
+
+## 📂 项目结构
 
 ```text
-CONTENTFUL_SPACE_ID=Contentful 空间 ID
-CONTENTFUL_DELIVERY_TOKEN=Contentful API 密钥
-CONTENTFUL_PREVIEW_TOKEN=Contentful 预览密钥
+enterprise-website-template/
+├── public/                 # 静态图片、图标和演示素材
+├── content/
+│   └── blog/               # Markdown 博客文章
+├── contentful/             # 可选的 Contentful 导入和拉取脚本
+├── src/
+│   ├── components/         # 公共 UI、卡片、布局和表单组件
+│   ├── config/             # 导航、定价、招聘、团队和文章配置
+│   ├── pages/              # Next.js Pages Router 页面
+│   ├── styles/             # 全局样式
+│   └── utils/              # Markdown 和内容工具
+├── next.config.ts          # 静态导出配置
+├── tailwind.config.js      # Tailwind 主题配置
+└── LICENSE                 # MIT License
+```
+
+---
+
+<a id="configuration"></a>
+
+## ⚙️ 配置说明
+
+页面内容和组件保持分离，常见内容集中在下列配置文件：
+
+| 文件 | 用途 |
+| --- | --- |
+| `src/config/navigation.ts` | 主导航和站点信息 |
+| `src/config/articles.ts` | 博客文章元数据 |
+| `src/config/careers.ts` | 招聘职位 |
+| `src/config/case-studies.ts` | 案例研究 |
+| `src/config/features.ts` | 功能区块 |
+| `src/config/get-started.ts` | 快速开始内容 |
+| `src/config/offices.ts` | 办公地点信息 |
+| `src/config/pricing.ts` | 定价方案 |
+| `src/config/team.ts` | 团队成员 |
+| `src/config/testimonials.ts` | 客户评价 |
+
+### 可选的 Contentful 集成
+
+项目包含 Contentful 导出示例和拉取脚本。启用同步时，在 `.env.local` 中配置：
+
+```env
+CONTENTFUL_SPACE_ID=your-contentful-space-id
+CONTENTFUL_DELIVERY_TOKEN=your-contentful-delivery-token
+CONTENTFUL_PREVIEW_TOKEN=your-contentful-preview-token
 DEV=true
 ```
 
-以上环境变量的获取方式参考 [Contentful 认证文档](https://www.contentful.com/developers/docs/references/authentication/)。
+没有配置 Contentful 环境变量时，启动前的脚本会跳过远程拉取，直接使用本地 Markdown 内容。
 
-再执行 `npm run dev` 即可预览到 Contentful 数据了。
+也可以先把仓库内的示例数据导入 Contentful：
 
-## 项目结构
-
-```text
-├── public/          # 静态资源
-├── src/
-│   ├── components/  # 组件
-│   │   ├── cards/   # 卡片组件
-│   │   ├── layouts/ # 布局组件
-│   │   └── ui/      # UI 组件
-│   ├── config/      # 配置文件
-│   ├── pages/       # 页面
-│   └── styles/      # 样式文件
-├── content/         # 博客 Markdown 内容
-├── contentful/      # 可选的 Contentful CMS 导入脚本
-├── eslint.config.mjs    # ESLint 配置
-├── next.config.ts       # Next.js 配置
-└── tailwind.config.js   # Tailwind 配置
+```bash
+contentful space import \
+  --content-file contentful/data/contentful-export-data.json \
+  --space-id your-space-id
 ```
 
-## 配置文件说明
+---
 
-项目使用了多个配置文件来管理数据：
+<a id="deployment"></a>
 
-- `src/config/articles.ts`: 博客文章数据
-- `src/config/careers.ts`: 职位信息
-- `src/config/case-studies.ts`: 案例研究数据
-- `src/config/get-started.ts`: 快速入门指南
-- `src/config/team.ts`: 团队成员信息
-- `src/config/pricing.ts`: 定价方案
-- `src/config/navigation.ts`: 导航链接
+## ☁️ 部署
 
-## 开发指南
+`next.config.ts` 已配置静态导出，部署时只需要上传构建生成的 `out/` 目录。
 
-### 组件开发规范
+```bash
+npm run build
+```
 
-1. 所有组件使用 TypeScript 开发
-2. 组件命名采用 PascalCase
-3. 确保添加适当的 Props 类型定义
-4. 遵循项目既定的样式规范
+可以将 `out/` 部署到任意静态托管平台：
 
-### 样式开发规范
+- GitHub Pages
+- Vercel
+- Netlify
+- Cloudflare Pages
+- EdgeOne Pages
+- 任意 Nginx 或静态文件服务器
 
-1. 优先使用 Tailwind CSS 类名
-2. 遵循响应式设计原则
-3. 保持颜色和间距的一致性
+---
 
-### 页面开发规范
+## 🛠️ 开发约定
 
-1. 使用 MainLayout 组件作为页面布局
-2. 实现适当的 SEO 优化
-3. 确保页面的响应式表现
+- 组件使用 TypeScript 和 PascalCase 命名。
+- 优先使用 Tailwind 工具类和统一的主题变量。
+- 页面内容放在 `src/config/` 或 `content/`，不要混入组件逻辑。
+- 页面结构统一使用 `MainLayout`。
+- 提交前执行 `npm run lint` 和 `npm run build`。
 
-## 部署说明
+---
 
-项目使用静态页面生成（SSG），可以部署到任何静态托管服务：
+## 📜 许可证与来源
 
-1. 构建项目：
+- 模板代码采用 [MIT License](./LICENSE)。
+- 本项目基于 EdgeOne Pages 企业官网模板整理。
+- 仓库中的演示图片和内容用于模板展示，正式上线前请替换为实际品牌素材。
 
-   ```bash
-   npm run build
-   ```
+---
 
-2. 生成的静态文件位于 `out` 目录
+<div align="center">
 
-3. 将 `out` 目录部署到您的托管服务
+### Enterprise Website Template
 
-## 贡献指南
+**Next.js · TypeScript · Tailwind CSS · Static Export**
 
-1. Fork 项目
-2. 创建特性分支
-3. 提交更改
-4. 推送到分支
-5. 创建 Pull Request
-
-## 许可证
-
-[MIT License](LICENSE)
-
-## 来源说明
-
-本项目基于 EdgeOne Pages 企业官网模板，遵循 MIT 许可证发布。
+</div>
